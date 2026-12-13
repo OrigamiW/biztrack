@@ -1,6 +1,6 @@
 # BizTrack
 
-BizTrack is a browser app for managing products, orders and expenses. This team coursework project extends [Sumayyah’s original application](https://github.com/sumusa/biztrack) with order tracking by product ID, keyboard navigation and regression tests.
+BizTrack is a browser app for managing products, orders and expenses. Our course team extended [Sumayyah’s original application](https://github.com/sumusa/biztrack) with order tracking by product ID, keyboard navigation and regression tests.
 
 ## Follow an order through the dashboard
 
@@ -41,7 +41,11 @@ npm test -- --run
 npm run test:coverage
 ```
 
-The [Vitest configuration](vitest.config.js) sets an 80% minimum for statements, branches, functions and lines. The HTML report opens from `coverage/index.html`.
+The [run recorded in PR #9](https://github.com/OrigamiW/biztrack/pull/9) passed **134 tests across 7 files**. The [Vitest configuration](vitest.config.js) sets a minimum of 80% for each coverage measure. Open `coverage/index.html` to inspect a local run.
+
+| Statements | Branches | Functions | Lines |
+| ---: | ---: | ---: | ---: |
+| 96.25% | 83.37% | 91.09% | 96.75% |
 
 ## Credits
 
