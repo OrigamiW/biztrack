@@ -1,52 +1,57 @@
-# BizTrack
+# 📋 BizTrack Project
 
-BizTrack is a browser app for managing products, orders and expenses. Our course team extended [Sumayyah’s original application](https://github.com/sumusa/biztrack) with order tracking by product ID, keyboard navigation and regression tests.
+![Coverage](https://img.shields.io/badge/coverage-80%25%2B-brightgreen)
 
-## Follow an order through the dashboard
+BizTrack is a web app born from my experience running a small business. It’s a tool designed to simplify managing products, orders, and expenses seamlessly. As a small business owner, I created BizTrack to simplify the complexities of managing products, orders, and expenses. The inspiration for this project came from the challenges I faced in my own business. I wanted to develop a solution that could benefit “myself” and others in a similar situation.
 
-An order for two \$12 caps with \$3 shipping and \$1 tax adds **\$28 to revenue** and **\$24 to the Hats category**. Revenue includes shipping and tax. The category chart counts the merchandise alone.
+## 📝 DEMO
 
-1. In **Products**, add a product with a unique ID and choose its category.
-2. In **Orders**, select the product and enter the quantity, shipping and tax.
-3. Return to **Dashboard** to see the order total and category sales. Try deleting the product while the order exists. The app keeps the link intact by blocking the deletion.
+Please refer to --- [Live Demo](https://biztrack-sepia.vercel.app?_vercel_share=6vdTkATkdKdDJTOPGmSnbvSJ3ECNxn1T).
 
-[orders.js](orders.js) records the unit price and product ID. [products.js](products.js) calculates units sold from linked orders. [script.js](script.js) groups line items by category and can match older orders by product name.
+## 📷 Screenshots
 
-## Contributions by [Yongrun Huang](https://github.com/OrigamiW)
+![Biztrack Home page](assets/biztrack-home.png)
 
-| Area | Changes | Merged work |
-| --- | --- | --- |
-| Input handling | Built table cells with DOM methods and assigned user input through `textContent`. | [#1](https://github.com/OrigamiW/biztrack/pull/1) |
-| Accessibility | Added keyboard sorting, skip links and focus management for the sidebar. | [#2](https://github.com/OrigamiW/biztrack/pull/2) |
-| Data integrity | Linked orders to products, calculated sales from orders and protected referenced products from deletion. | [#8](https://github.com/OrigamiW/biztrack/pull/8) |
-| Regression tests | Covered orders saved without product IDs and categories with zero sales. | [#9](https://github.com/OrigamiW/biztrack/pull/9) |
+## 📌 Features
 
-## Run locally
+- **Product Management**: Add, edit, or remove products with a user-friendly interface.
+- **Order Tracking**: View order details and status and manage the entire order fulfillment process from processing to delivery.
+- **Expenses Management**: Log expenses, categorize them and maintain a clear overview of all financial transactions.
+- **Insightful Dashboard**: Gives a quick snapshot of the business with a dashboard that displays summary stats such as revenue, expenses, the number of orders, and current balance.
+- **Search and Sort Entries**: Sort through the product, order and expense tables using the column headers.
+- **Analytics**: Explore sales by product category and track expenses with visually appealing charts
+- **Export to CSV**: Download all data tables into CSV seamlessly.
 
-From the repository root, start a static server with Python 3.
+## 💪🏾 Motivation
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+Why this project? 😼 It all started with my eagerness to learn more about web development. This project marks the end of my first module in the Get Coding program, and boy, have I learned a lot!
+
+From understanding how JavaScript functions work to making web pages interactive, it's been quite the journey. One of the coolest parts was learning how to visualize data using ApexCharts library, which made everything more interesting. Through experimenting with different techniques like loops and if statements, I've not only improved my coding skills but also learned how to make websites easier to use for everyone.
+
+This project represents my growth, determination, and love for coding. I hope you enjoy checking it out as much as I enjoyed making it!
+
+## 💻 Tech Stack Used
+
+- HTML
+- CSS
+- JavaScript
+
+## 🤝 Acknowledgments
+
+A special thanks to my coach, [Sam](https://github.com/samwise-nl), for the invaluable guidance and support provided throughout the development of this project, and the [GetCoding NL](https://www.getcoding.ca/coaching-program-nl) software development program team for their continuous check-ins.
+
+## Testing and Code Coverage
+
+This project uses Vitest for unit testing and V8 coverage reporting.
+
+To run the test suite:
+
+```bash  
+npm test
 ```
 
-Open [localhost on port 8000](http://127.0.0.1:8000/). The app stores records in the browser’s `localStorage` for this address. Charts and translations load ApexCharts and i18next from CDNs.
-
-## Test
-
-Use Node.js 24 and npm to run Vitest with jsdom.
-
-```sh
-npm ci
-npm test -- --run
+To generate a code coverage report:
+```bash  
 npm run test:coverage
 ```
-
-The [run recorded in PR #9](https://github.com/OrigamiW/biztrack/pull/9) passed **134 tests across 7 files**. The [Vitest configuration](vitest.config.js) sets a minimum of 80% for each coverage measure. Open `coverage/index.html` to inspect a local run.
-
-| Statements | Branches | Functions | Lines |
-| ---: | ---: | ---: | ---: |
-| 96.25% | 83.37% | 91.09% | 96.75% |
-
-## Credits
-
-[Sumayyah](https://github.com/sumusa) created BizTrack with guidance from [Sam](https://github.com/samwise-nl) and [Get Coding NL](https://www.getcoding.ca/coaching-program-nl). [About the original project](about.html).
+Current test coverage is above 80% for statements, branches, functions, and lines.
